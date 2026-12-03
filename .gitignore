@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local tools and test output
+node_modules/
+*.log
+tmp/
+test-output/
+
+# Files exported from the app while testing
+*_CAD_DXF_*.zip
+*_IFC_*.zip
+EPS_Cabin_Drawings_*.pdf
+*.xlsx

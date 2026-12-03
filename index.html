@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EPS Pod Studio</title><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0eb;--cd:#fff;--tx:#1b2024;--mu:#6a7076;--ln:#d9d5cc;--st:#8a3a26;--ac:#e3a92b;--ink:#14181b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181b;--cd:#20252a;--tx:#ece9e2;--mu:#9aa0a6;--ln:#333a40}}
+:root[data-theme=dark]{--bg:#15181b;--cd:#20252a;--tx:#ece9e2;--mu:#9aa0a6;--ln:#333a40}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{height:100%;margin:0}
+*{box-sizing:border-box}body{font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.scr{display:none;min-height:100%}.scr.on{display:block}#cfg.on,#tour.on{display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--ln);background:var(--cd)}
+.top b{font:800 18px "Bricolage Grotesque";letter-spacing:-.3px}.top b i{display:inline-block;width:14px;height:14px;background:var(--st);margin-right:8px;border-radius:2px;box-shadow:5px -5px 0 var(--ac)}
+.top .sp{flex:1}.btn{border:1px solid var(--ln);background:var(--cd);padding:9px 16px;border-radius:8px;font-weight:600}.btn.p{background:var(--st);border-color:var(--st);color:#fff}.btn.p:hover{filter:brightness(1.12)}.btn.l{background:none;border:0;color:var(--mu)}
+.hero{padding:44px 22px 20px;max-width:1100px;margin:auto}.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-1.5px;max-width:14em}.hero p{max-width:34em;color:var(--mu);font-size:17px;margin:16px 0 22px}.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.scene{display:block;width:100%;max-width:1100px;margin:14px auto;border-radius:14px;border:1px solid var(--ln)}
+.cap{position:relative;max-width:1100px;margin:auto;height:30px;padding:0 22px;font-weight:600}.cap span{position:absolute;opacity:0;animation:c 14s infinite}.cap span:nth-child(2){animation-delay:4.67s}.cap span:nth-child(3){animation-delay:9.33s}
+@keyframes c{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes dr{0%,16%{transform:translateX(0)}52%,62%{transform:translateX(540px)}88%,100%{transform:translateX(900px)}}
+@keyframes tp{0%,10%{opacity:0}14%,60%{opacity:1}63%,100%{opacity:0}}
+@keyframes spd{0%,60%{opacity:0;transform:translateY(-110px)}74%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fp{0%{opacity:0;transform:translateY(30px)}8%,13%{opacity:1;transform:none}15%,100%{opacity:0}}
+.tr{animation:dr 14s infinite ease-in-out}.tp{animation:tp 14s infinite}.sq{animation:spd 14s infinite}.fp{animation:fp 14s infinite}
+.use{overflow:hidden;border-block:1px solid var(--ln);margin:26px 0;padding:14px 0}.use div{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}.use span{background:var(--cd);border:1px solid var(--ln);padding:8px 16px;border-radius:99px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.how{max-width:1100px;margin:0 auto 50px;padding:0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.how div{border-left:3px solid var(--st);padding-left:14px}.how h3{font-size:19px;margin-bottom:4px}.how p{margin:0;color:var(--mu)}
+.split{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+.panel{padding:18px;overflow:auto;background:var(--cd);border-right:1px solid var(--ln)}.panel h3{font-size:16px;margin:16px 0 8px}.panel h2{font-size:24px}
+.pc{border:1px solid var(--ln);border-radius:10px;padding:14px;margin:10px 0;background:var(--bg);cursor:pointer;text-align:left;width:100%;display:block}.pc.on{border-color:var(--st);box-shadow:inset 4px 0 0 var(--st)}.pc b{font-family:"Bricolage Grotesque";font-size:18px}.pc p{margin:4px 0;color:var(--mu);font-size:13.5px}.pc ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.stage{position:relative;min-height:340px;overflow:hidden;background:#cfd3d5}.stage canvas{position:absolute;inset:0}
+.lbs{position:absolute;inset:0;pointer-events:none}.lb{position:absolute;left:0;top:0;background:#14181bdd;color:#fff;padding:3px 9px;border-radius:99px;font-size:11.5px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.ov{position:absolute;display:flex;gap:6px;flex-wrap:wrap}.tr1{top:12px;right:12px;justify-content:flex-end}.bl{left:12px;bottom:12px;max-width:62%}.br{right:12px;bottom:12px}.tl{left:12px;top:12px;font-size:12px;color:#fff;background:#14181b99;padding:4px 10px;border-radius:99px}
+.chip{background:#ffffffe6;color:#1b2024;border:1px solid #0002;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:500}.chip.on{background:var(--st);color:#fff;border-color:var(--st)}
+.sw{position:absolute;top:56px;right:12px;display:none;grid-template-columns:repeat(6,30px);gap:6px;background:#ffffffee;padding:10px;border-radius:10px}.sw.on{display:grid}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003}.sw button.on{box-shadow:0 0 0 2px var(--st)}.sw em{grid-column:1/-1;font-size:12px;font-style:normal;color:#333}
+.seg,.tabs,.sb{display:flex;gap:6px;flex-wrap:wrap}.seg button,.tabs button,.sb button{flex:1;border:1px solid var(--ln);background:var(--bg);padding:7px 10px;border-radius:8px;font-size:13px}.seg button.on,.tabs button.on,.sb button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sb{margin:10px 0}.sb button{flex:none}.sb .x{padding:7px 8px;margin-left:-6px;color:var(--mu)}
+label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);margin-top:3px}input[type=range]{padding:0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.warn{color:#b3261e;font-size:13px;min-height:18px}
+.bar{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--ln);background:var(--cd);align-items:center}.bar span{margin-right:auto;color:var(--mu)}
+.card{max-width:760px;margin:30px auto;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:26px}.card h2{font-size:30px;margin-bottom:14px}
+.ds{display:flex;gap:14px;border-top:1px solid var(--ln);padding:14px 0}.ds img{width:150px;height:100px;object-fit:cover;border-radius:8px;background:#ccc}.ds p{margin:2px 0;font-size:13.5px;color:var(--mu)}
+#mod{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:9}#mod.on{display:grid}#mod>div{background:var(--cd);padding:26px;border-radius:14px;max-width:420px;margin:16px}#mod h3{font-size:24px;margin-bottom:8px}#mod p{color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+@media(max-width:820px){.split{grid-template-columns:1fr;grid-template-rows:55vh auto}.stage{order:-1}.panel{border:0}#cfg.on,#tour.on{height:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+
+<section class="scr on" id="home">
+<div class="top"><b><i></i>EPS Pod Studio</b><span class="sp"></span><button class="btn l" data-go="tour">Tour the pods</button><button class="btn p" data-go="tour">Explore products</button></div>
+<div class="hero"><h1>Built in the factory. Placed on your site.</h1><p>Insulated EPS pods for offices, toilets, stores, canteens and homes. Look at the real construction in 3D, set your own size, windows and doors, then request your order online.</p><div class="row"><button class="btn p" data-go="tour">Tour the pods</button><button class="btn" data-start="frame">Design your pod</button></div></div>
+<svg class="scene" viewBox="0 0 900 250" role="img" aria-label="A pod is built in a factory, trucked to a site and lowered by crane"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ee"/><stop offset="1" stop-color="#eef1ef"/></linearGradient>
+<g id="pd"><rect width="96" height="44" y="-44" fill="#bdbab3"/><rect x="-3" y="-49" width="102" height="6" fill="#8a3a26"/><rect x="12" y="-32" width="26" height="16" fill="#8fb8cc"/><rect x="62" y="-40" width="20" height="40" fill="#e4e6e6"/></g></defs>
+<rect width="900" height="250" fill="url(#sk)"/><rect y="205" width="900" height="45" fill="#6b6f72"/><path d="M0 228H900" stroke="#e8e4d8" stroke-dasharray="26 18" stroke-width="3"/>
+<path fill="#4a5258" d="M20 205V110l50 25V110l50 25V110l50 25V90h40v115z"/><rect x="190" y="52" width="16" height="45" fill="#6c7378"/><rect x="40" y="165" width="38" height="40" fill="#2d3338"/>
+<path d="M880 205V40M880 40H690M700 40v30" stroke="#e3a92b" stroke-width="5" fill="none"/><rect x="690" y="203" width="150" height="3" fill="#8a3a26"/>
+<use class="fp" href="#pd" x="95" y="205"/><use class="sq" href="#pd" x="720" y="204"/>
+<g class="tr"><g transform="translate(60 205)"><rect x="-10" y="-20" width="150" height="9" fill="#2d3338"/><use class="tp" href="#pd" x="6" y="-20"/><path d="M142 -11V-46h22l14 20v15z" fill="#8a3a26"/><circle cx="20" cy="-6" r="9" fill="#14181b"/><circle cx="110" cy="-6" r="9" fill="#14181b"/><circle cx="156" cy="-6" r="9" fill="#14181b"/></g></g></svg>
+<div class="cap"><span>1 · Built and finished in our factory</span><span>2 · Trucked to your location</span><span>3 · Lifted by crane and ready to use</span></div>
+<div class="use"><div id="mq"></div></div>
+<div class="how"><div><h3>See it properly</h3><p>Every wall panel, steel member and joint is modelled from our real construction details.</p></div><div><h3>Make it yours</h3><p>Choose size, windows, doors and paint, and try 5 different surroundings.</p></div><div><h3>Order in minutes</h3><p>Save several pods, add your contact details and send one request.</p></div></div>
+</section>
+
+<section class="scr" id="tour"><div class="top"><button class="btn l" data-go="home">← Home</button><b><i></i>Tour the pods</b></div>
+<div class="split"><div class="panel"><h2>Choose a pod to explore</h2><div id="pcs"></div><h3>See how it goes together</h3><button class="btn" id="asm" style="width:100%">Watch assembly</button><p style="color:var(--mu);font-size:13px">Click the 3D pod, or the button below, to set size and request an order.</p><button class="btn p" id="tcus" style="width:100%">Customize this pod</button></div>
+<div class="stage" id="tv"><div class="ov tl">Drag to rotate · scroll to zoom</div></div></div></section>
+
+<section class="scr" id="cfg"><div class="top"><button class="btn l" data-go="tour">← Products</button><b><i></i>Design your pod</b><span class="sp"></span><span id="cnt" style="color:var(--mu)"></span></div>
+<div class="split"><div class="panel" id="side"></div><div class="stage" id="cv">
+<div class="ov tr1" id="vw"><button class="chip on" data-v="fin">Finished pod</button><button class="chip" data-v="unf">Unfinished pod</button><button class="chip" data-v="pnt">Paint</button><button class="chip" data-v="exp">Exploded view</button></div><div class="sw" id="sw"></div>
+<div class="ov bl" id="bgs"></div><div class="ov br"><span class="chip" id="dim"></span></div></div></div>
+<div class="bar"><span>Drag to rotate · scroll to zoom</span><button class="btn" id="more">Save design and customize another</button><button class="btn p" id="sub">Save design and submit order request</button></div></section>
+
+<section class="scr" id="info"><div class="card"><h2>Your contact details</h2><form id="fm"><div class="g2"><label>Organization name<input name="org" required autocomplete="organization"></label><label>Your name<input name="name" required autocomplete="name"></label><label>Designation<input name="role" required></label><label>Mobile number<input name="mob" type="tel" required pattern="[0-9+ \-]{8,16}" autocomplete="tel"></label></div><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Delivery address<textarea name="addr" rows="3" required autocomplete="street-address"></textarea></label><label>Notes (optional)<textarea name="note" rows="2"></textarea></label><div style="display:flex;gap:10px;justify-content:space-between"><button type="button" class="btn" data-go="cfg">← Back to design</button><button class="btn p">Review order summary</button></div></form></div></section>
+
+<section class="scr" id="sum"><div class="card" id="sm"></div></section>
+<div id="mod"><div><h3 id="mt"></h3><p>Set the size, windows and doors, then send an order request. Or keep looking around.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="m1">Customize product and request order</button><button class="btn" id="m2">Keep exploring</button></div></div></div><div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=s=>document.querySelector(s),T=THREE,M=.001,P=Math.PI;
+const WN=['Front wall','Back wall','Left wall','Right wall'];
+const PAINT=[['Pure white','#f4f4f1'],['Light grey','#c8cacb'],['Charcoal','#4b4f53'],['Sand','#d6c4a0'],['Cream','#efe5c4'],['Sky blue','#8db6d5'],['Navy','#27415f'],['Sage green','#8ca689'],['Forest green','#30603f'],['Brick red','#a5432f'],['Terracotta','#c76d48'],['Mustard','#d9a82e']];
+const BG=['Grey studio','Green grassland','Stony soil','Inside factory','Construction site'];
+const PR={frame:{n:'EPS Pod with Steel Frame',d:'Made in our factory on a steel frame and delivered ready to place at your location.',s:['Factory-built and finished','HSS 150×75×2.9 mm steel frame','Lifting hooks for crane placement']},panel:{n:'EPS Panel Cabin',d:'No steel support. EPS panels are brought to your location and built on site.',s:['Built on your site','75 mm EPS panels with wire mesh','Joined with I-mesh and 8 mm rods']}};
+const USES=['🏢 Mobile office','🚻 Toilet block','📦 Storage room','🍽️ Canteen','🏠 Home','🛡️ Security cabin','🏥 Site clinic','🛏️ Worker housing','🧰 Tool room','🛒 Shop'];
+$('#mq').innerHTML=USES.concat(USES).map(u=>`<span>${u}</span>`).join('');
+const D=t=>({type:t||'frame',L:6000,W:3000,H:2850,paint:'',win:[{w:800,h:1000,sill:1100,wall:0,pos:4200},{w:800,h:1000,sill:1100,wall:1,pos:3000}],door:[{w:900,h:2100,wall:0,pos:1500}]});
+let cur=D(),designs=[],vm='fin',bg=0,ex=0,exT=0,screen='home',tab='win',sub=0,mc,R,tt=null,tcur='frame',cust=null;
+/* ---------- 3D setup ---------- */
+const tex=f=>{const c=document.createElement('canvas');c.width=c.height=256;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t};
+const line=x=>{x.strokeStyle='#8f969b';x.lineWidth=2;for(let i=0;i<=256;i+=12.8){x.beginPath();x.moveTo(i,0);x.lineTo(i,256);x.moveTo(0,i);x.lineTo(256,i);x.stroke()}};
+const gridT=tex(x=>{x.fillStyle='#f3f2ee';x.fillRect(0,0,256,256);line(x)}),wT=tex(line),concT=tex(x=>{x.fillStyle='#e2e0db';x.fillRect(0,0,256,256);for(let i=0;i<6000;i++){const v=170+Math.random()*85|0;x.fillStyle=`rgba(${v},${v},${v-4},.4)`;x.fillRect(Math.random()*256,Math.random()*256,2,2)}});
+const S=(o)=>new T.MeshStandardMaterial(o);
+const mt={conc:S({map:concT,roughness:.95}),eps:S({map:gridT,roughness:.9}),eg:S({color:0xe9e7e0,roughness:.9}),st:S({color:0x7d3322,roughness:.55,metalness:.4}),gv:S({color:0xa9b0b5,roughness:.4,metalness:.8}),dk:S({color:0x555a5e}),al:S({color:0x8a8d8f,roughness:.35,metalness:.7}),gl:S({color:0x9ec7d8,transparent:true,opacity:.35,roughness:.05}),dr:S({color:0xdfe2e3,roughness:.5,metalness:.3}),mw:S({map:wT,transparent:true,alphaTest:.3,side:T.DoubleSide})};
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,200),rd=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+const oc=new T.OrbitControls(cam,rd.domElement);oc.enableDamping=true;oc.maxPolarAngle=1.52;oc.minDistance=3;oc.maxDistance=40;oc.autoRotateSpeed=1.4;
+sc.add(new T.HemisphereLight(0xffffff,0x8a8a8a,.85));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(8,14,6);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-12,right:12,top:12,bottom:-12,far:50});dl.shadow.camera.updateProjectionMatrix();sc.add(dl);
+const lbs=document.createElement('div');lbs.className='lbs';
+/* ---------- geometry helpers ---------- */
+const SF=[[2,1],[2,1],[0,2],[0,2],[0,1],[0,1]];
+function bx(w,h,d,m,x,y,z,g,f){const q=new T.BoxGeometry(w,h,d),u=q.attributes.uv,s=[w,h,d];for(let i=0;i<24;i++){const a=SF[i>>2];u.setXY(i,u.getX(i)*s[a[0]],u.getY(i)*s[a[1]])}const o=new T.Mesh(q,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;if(f)o.userData[f]=1;g.add(o);return o}
+function slab(g,L,W,y,roof){let z=-W/2;for(let r=W;r>1e-3;){const w=Math.min(1.2,r);r-=w;bx(L,.075,w,roof?mt.eps:mt.eg,0,y,z+w/2,g).userData.pm=roof?1:2;(w>.9?[w/4,3*w/4]:[w/2]).forEach(o=>{bx(L,.02,.07,mt.dk,0,y+.0375,z+o,g,'u');bx(L,.012,.012,mt.gv,0,y+.04,z+o,g,'u')});z+=w}}
+function build(c){
+const R=new T.Group(),gs=[],L=c.L*M,W=c.W*M,H=c.H*M,t=.075,Hf=H-t,fr=c.type=='frame';
+const sb=(p,e,lb)=>{const g=new T.Group();g.userData={ex:new T.Vector3(...e),lb};p.add(g);gs.push(g);return g};
+const st=n=>{const k=Math.ceil(n/2);return Array.from({length:k+1},(_,i)=>-n/2+i*n/k)};
+slab(sb(R,[0,1,0],'Roof panel · EPS with 12 mm bar'),L,W,H-t/2,1);slab(sb(R,[0,-.8,0],'Floor panel · EPS with 12 mm bar'),L-.18,W-.18,.1125,0);
+bx(L-.15,.003,W-.15,mt.mw,0,.158,0,sb(R,[0,.45,0],'Floor mesh · 2 mm GI, 50 mm c/c'),'u');
+if(fr){const gx=sb(R,[0,.4,0],'Cross beam · HSS'),gb=sb(R,[0,-1.1,0],'Column base plate'),gh=sb(R,[0,2,0],'Lifting hook · 200×400×7 mm');
+st(L).forEach((x,i,a)=>{if(i&&i<a.length-1)[Hf-.075,.075].forEach(y=>bx(.075,.15,W-.16,mt.st,x,y,0,gx,'u'));[-1,1].forEach(s=>bx(.25,.012,.25,mt.st,x,-.006,s*(W/2-.035),gb))});
+st(W).slice(1,-1).forEach(z=>[-1,1].forEach(s=>bx(.25,.012,.25,mt.st,s*(L/2-.035),-.006,z,gb)));
+[-1,1].forEach(a=>[-1,1].forEach(b=>{const x=a*(L/2-.3),z=b*(W/2-.12);bx(.2,.4,.007,mt.st,x,H+.15,z,gh);const r=new T.Mesh(new T.TorusGeometry(.05,.012,8,16),mt.st);r.position.set(x,H+.27,z);gh.add(r)}))}
+let wl=0,dl=0;
+for(let k=0;k<4;k++){const Lk=(k<2?c.L:c.W)*M,G=new T.Group();R.add(G);G.position.set(k<2?0:k==2?-L/2:L/2,0,k==0?W/2:k==1?-W/2:0);G.rotation.y=[0,P,-P/2,P/2][k];
+const gp=sb(G,[0,0,1],k==0&&'Wall panel · 75 mm EPS with mesh'),gj=sb(G,[0,0,1.5],k==0&&'I-mesh joint · 8 mm rods');
+const ops=c.win.filter(o=>o.wall==k).map(o=>({o,a:(o.pos-o.w/2)*M,b:(o.pos+o.w/2)*M,y0:o.sill*M,y1:(o.sill+o.h)*M,w:1})).concat(c.door.filter(o=>o.wall==k).map(o=>({o,a:(o.pos-o.w/2)*M,b:(o.pos+o.w/2)*M,y0:0,y1:o.h*M})));
+const br=new Set([0,Lk]),jn=[];for(let s=1.2;s<Lk-.01;s+=1.2){br.add(+s.toFixed(4));jn.push(s)}ops.forEach(o=>{br.add(o.a);br.add(o.b)});
+const bs=[...br].filter(v=>v>=0&&v<=Lk).sort((a,b)=>a-b);
+for(let i=0;i<bs.length-1;i++){const a=bs[i],b=bs[i+1],w=b-a;if(w<.004)continue;const o=ops.find(o=>o.a<=a+1e-6&&b<=o.b+1e-6),x=(a+b)/2-Lk/2;
+if(!o)bx(w,Hf,t,mt.eps,x,Hf/2,-t/2,gp,0).userData.pm=1;else{if(o.y0>.01)bx(w,o.y0,t,mt.eps,x,o.y0/2,-t/2,gp,0).userData.pm=1;if(Hf-o.y1>.01)bx(w,Hf-o.y1,t,mt.eps,x,(Hf+o.y1)/2,-t/2,gp,0).userData.pm=1}}
+jn.filter(s=>!ops.some(o=>s>o.a-.1&&s<o.b+.1)).forEach(s=>{const x=s-Lk/2;bx(.15,Hf,.004,mt.gv,x,Hf/2,.002,gj,'u');bx(.15,Hf,.004,mt.gv,x,Hf/2,-t-.002,gj,'u');for(let y=.3;y<Hf;y+=.6)bx(.6,.008,.008,mt.gv,x,y,-t/2,gj,'u')});
+[-1,1].forEach(s=>bx(.2,Hf,.004,mt.gv,s*(Lk/2-.1),Hf/2,.002,gj,'u'));
+if(fr){const gf=sb(G,[0,0,.4],k==0&&'Steel frame · HSS 150×75×2.9 mm');[Hf-.075,.075].forEach(y=>bx(Lk,.15,.09,mt.st,0,y,-.035,gf,'u'));st(Lk).forEach((x,i,a)=>{if(k<2||(i&&i<a.length-1))bx(.15,Hf,.09,mt.st,x,Hf/2,-.035,gf,'u')})}
+ops.forEach(q=>{const o=q.o,isW=q.w,cx=o.pos*M-Lk/2,w=o.w*M,h=q.y1-q.y0,cy=(q.y0+q.y1)/2,g=sb(G,[0,0,2.1],isW?!wl++&&'Window · aluminium sliding':!dl++&&'Door · half-glazed');
+[[0,1,w,.03],[0,-1,w,.03]].forEach(a=>bx(a[2],a[3],.09,mt.gv,cx,cy+a[1]*(h/2-.015),-.035,g,'u'));[-1,1].forEach(s=>bx(.03,h-.06,.09,mt.gv,cx+s*(w/2-.015),cy,-.035,g,'u'));
+const f=.05,A=(a,b,c2,d,e,m)=>bx(a,b,c2,m||mt.al,d,e,-.035,g,'f');A(w,f,.08,cx,cy+h/2-f/2);A(w,f,.08,cx,cy-h/2+f/2);A(f,h-2*f,.08,cx-w/2+f/2,cy);A(f,h-2*f,.08,cx+w/2-f/2,cy);
+if(isW){A(w-.1,h-.1,.01,cx,cy,mt.gl);A(.04,h-.1,.03,cx,cy);bx(w+.1,.03,.12,mt.al,cx,cy-h/2-.015,.03,g,'f')}else{A(w-.12,h-.1,.045,cx,cy-.02,mt.dr);A((w-.2)*.7,(h-.1)*.35,.05,cx,cy+h*.25,mt.gl);bx(.04,.12,.04,mt.al,cx+w/2-.12,cy-.05,.03,g,'f')}})}
+R.userData.gs=gs;return R}
+/* ---------- scene backgrounds ---------- */
+let bgG;const rnd=(n,f)=>{for(let j=0;j<n;j++){const a=Math.random()*6.28,d=7+Math.random()*28;f(Math.cos(a)*d,Math.sin(a)*d)}};
+function setBg(i){if(bgG)sc.remove(bgG);bgG=new T.Group();sc.add(bgG);const C=[[0xdcdedf,0xc7cacc],[0xb9dcf0,0x6a9a4a],[0xcfd8dc,0x8d7d6b],[0x30353a,0x7c7f81],[0xc8e0f2,0xb59d74]][i];sc.background=new T.Color(C[0]);sc.fog=new T.Fog(C[0],20,58);
+const gr=new T.Mesh(new T.CircleGeometry(60,48),S({color:C[1],roughness:1}));gr.rotation.x=-P/2;gr.position.y=-.012;gr.receiveShadow=true;bgG.add(gr);
+const add=(g,m,x,y,z)=>{const o=new T.Mesh(g,S(m));o.position.set(x,y,z);o.castShadow=true;bgG.add(o);return o};
+if(i==1)rnd(260,(x,z)=>add(new T.ConeGeometry(.07,.35+Math.random()*.3,4),{color:0x4f8a38},x,.18,z));
+if(i==2)rnd(150,(x,z)=>{const r=.1+Math.random()*.4;add(new T.DodecahedronGeometry(r),{color:0x8b8a87+(Math.random()*0x151515|0),roughness:1},x,r*.5,z)});
+if(i==3){add(new T.BoxGeometry(70,14,1),{color:0x565c61},0,7,-20);add(new T.BoxGeometry(1,14,70),{color:0x565c61},-22,7,0);add(new T.BoxGeometry(1,14,70),{color:0x565c61},22,7,0);[-14,0,14].forEach(x=>add(new T.BoxGeometry(.7,12,.7),{color:0xe3a92b},x,6,-18));[-8,0,8].forEach(x=>add(new T.BoxGeometry(.4,.2,5),{color:0xf5f1c0,emissive:0xf5f1c0},x,11,-6))}
+if(i==4){rnd(30,(x,z)=>add(new T.BoxGeometry(1.2,.5+Math.random()*.6,1),{color:0x9b5a3c},x,.3,z));rnd(16,(x,z)=>add(new T.ConeGeometry(.2,.55,12),{color:0xf26b1d},x,.28,z));add(new T.BoxGeometry(.5,16,.5),{color:0xe3a92b},-14,8,-14);add(new T.BoxGeometry(16,.4,.4),{color:0xe3a92b},-8,16,-14)}}
+/* ---------- show / view ---------- */
+function show(c){mc=c;if(R){sc.remove(R);R.traverse(o=>o.geometry&&o.geometry.dispose())}lbs.innerHTML='';R=build(c);sc.add(R);R.userData.gs.forEach(g=>{if(g.userData.lb){const e=document.createElement('div');e.className='lb';e.textContent=g.userData.lb;lbs.append(e);g.userData.e=e}});oc.target.set(0,c.H*M/2,0);view2();$('#dim').textContent=`${c.L} × ${c.W} × ${c.H} mm`}
+function view2(){const fin=vm=='fin'||vm=='pnt';mt.conc.color.set(mc.paint||'#bdbbb5');R.traverse(o=>{if(!o.isMesh)return;const u=o.userData;o.visible=fin?!u.u:!u.f;if(u.pm)o.material=fin?mt.conc:u.pm==2?mt.eg:mt.eps});exT=vm=='exp'?1:0}
+function fit(){const d=Math.max(mc.L,mc.W)*M*1.45+3;cam.position.set(d*.8,d*.5,d*.85);oc.update()}
+function size(){const h=rd.domElement.parentElement;if(!h)return;const w=h.clientWidth,hh=h.clientHeight;if(!w||!hh)return;rd.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe($('#tv'));new ResizeObserver(size).observe($('#cv'));
+const b3=new T.Box3(),v3=new T.Vector3();
+function loop(t){requestAnimationFrame(loop);if(screen!='tour'&&screen!='cfg')return;t*=.001;ex+=(exT-ex)*.06;if(Math.abs(exT-ex)<.002)ex=exT;
+R.userData.gs.forEach((g,i)=>{g.position.copy(g.userData.ex).multiplyScalar(ex);g.position.y+=Math.sin(t*1.3+i)*.04*ex});
+oc.autoRotate=screen=='tour'&&!ex;oc.update();rd.render(sc,cam);
+const w=rd.domElement.clientWidth,h=rd.domElement.clientHeight;R.userData.gs.forEach(g=>{const e=g.userData.e;if(!e)return;if(ex<.5){e.style.opacity=0;return}b3.setFromObject(g).getCenter(v3).project(cam);e.style.opacity=v3.z<1?1:0;e.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-120%)`})}
+/* ---------- navigation ---------- */
+function go(s){screen=s;document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==s));clearInterval(tt);tt=null;$('#asm').textContent='Watch assembly';
+if(s=='tour'||s=='cfg'){const h=$(s=='tour'?'#tv':'#cv');h.prepend(rd.domElement);h.append(lbs);if(s=='tour'){vm='fin';bg=0;setBg(0);show(D(tcur));exT=0;ex=0;pcs()}else{setBg(bg);show(cur);fit()}size();fit()}scrollTo(0,0)}
+function pcs(){$('#pcs').innerHTML=['frame','panel'].map(t=>`<button class="pc ${tcur==t?'on':''}" data-p="${t}"><b>${PR[t].n}</b><p>${PR[t].d}</p><ul>${PR[t].s.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}
+function ask(){$('#mt').textContent=PR[tcur].n;$('#mod').classList.add('on')}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function start(t){cur=D(t);sub=0;tab='win';vm='fin';$('#sw').classList.remove('on');vwb();go('cfg');side()}
+function vwb(){document.querySelectorAll('#vw .chip').forEach(b=>b.classList.toggle('on',b.dataset.v==vm))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go)go(d.go);if(d.start)start(d.start);if(d.p){clearInterval(tt);tt=null;$('#asm').textContent='Watch assembly';tcur=d.p;vm='fin';show(D(tcur));exT=0;pcs();fit()}
+if(d.v){vm=d.v;$('#sw').classList.toggle('on',vm=='pnt');view2();vwb()}
+if(d.bg){bg=+d.bg;setBg(bg);bgb()}
+if(d.pc!=null){cur.paint=d.pc;show(cur);swb()}
+if(d.t){const o=cur;const n=D(d.t);n.type=d.t;cur=Object.assign(n,{L:o.L,W:o.W,H:o.H,win:o.win,door:o.door,paint:o.paint});show(cur);side()}
+if(d.tab){tab=d.tab;sub=0;side()}if(d.sub!=null){sub=+d.sub;side()}
+if(d.rm!=null){cur[tab].splice(+d.rm,1);sub=Math.max(0,Math.min(sub,cur[tab].length-1));show(cur);side()}
+if(d.add!=null){add();}});
+$('#tcus').onclick=()=>start(tcur);$('#m1').onclick=()=>{$('#mod').classList.remove('on');start(tcur)};$('#m2').onclick=()=>$('#mod').classList.remove('on');
+$('#asm').onclick=()=>{if(tt){clearInterval(tt);tt=null;vm='fin';view2();$('#asm').textContent='Watch assembly';return}vm='exp';view2();$('#asm').textContent='Stop assembly view';let f=1;tt=setInterval(()=>exT=(f^=1)?1:0,3600)};
+let dn;rd.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);rd.domElement.addEventListener('pointerup',e=>{if(screen=='tour'&&dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6)ask()});
+$('#bgs').innerHTML=BG.map((n,i)=>`<button class="chip" data-bg="${i}">${n}</button>`).join('');
+function bgb(){document.querySelectorAll('#bgs .chip').forEach(b=>b.classList.toggle('on',+b.dataset.bg==bg))}bgb();
+$('#sw').innerHTML='<em id="pn">Choose a paint colour</em>'+PAINT.map((p,i)=>`<button style="background:${p[1]}" title="${p[0]}" aria-label="${p[0]}" data-pc="${p[1]}" data-n="${p[0]}"></button>`).join('');
+function swb(){document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.pc==cur.paint));const p=PAINT.find(p=>p[1]==cur.paint);$('#pn').textContent=p?p[0]:'Choose a paint colour'}
+/* ---------- configurator panel ---------- */
+const Lk=(c,k)=>(k<2?c.L:c.W);
+function free(c,o,list){const n=Lk(c,o.wall);for(let p=o.w/2+300;p<=n-o.w/2-300;p+=100){o.pos=p;if(!clash(c,o,list))return}o.pos=n/2}
+function clash(c,o,list){return[...c.win,...c.door].find(x=>x!=o&&x.wall==o.wall&&Math.abs(x.pos-o.pos)<(x.w+o.w)/2+100)}
+function add(){const l=cur[tab];if(l.length>=8)return toast('Up to 8 per pod');const o=tab=='win'?{w:800,h:1000,sill:1100,wall:0,pos:0}:{w:900,h:2100,wall:0,pos:0};const cnt=[0,1,2,3].map(k=>[...cur.win,...cur.door].filter(x=>x.wall==k).length);o.wall=cnt.indexOf(Math.min(...cnt));free(cur,o);l.push(o);sub=l.length-1;show(cur);side()}
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v||a));
+function fix(){const c=cur;c.L=cl(c.L,2400,12000);c.W=cl(c.W,2400,6000);c.H=cl(c.H,2400,3500);c.win.forEach(o=>{o.w=cl(o.w,400,2400);o.sill=cl(o.sill,300,c.H-700);o.h=cl(o.h,400,c.H-o.sill-300)});c.door.forEach(o=>{o.w=cl(o.w,700,1500);o.h=cl(o.h,1800,c.H-250)});[...c.win,...c.door].forEach(o=>{const n=Lk(c,o.wall);o.pos=cl(o.pos,o.w/2+150,Math.max(o.w/2+150,n-o.w/2-150))})}
+function side(){const c=cur,l=c[tab],o=l[sub],isW=tab=='win';
+const fld=(f,n,v,x='')=>`<label>${n}<input type="number" data-f="${f}" value="${v}" step="50" ${x}></label>`;
+let f='';if(o){const n=Lk(c,o.wall),k=clash(c,o),h=(isW?'Window':'Door')+' '+(sub+1);
+f=`<div class="g2">${fld('w','Width (mm)',o.w)}${fld('h','Height (mm)',o.h)}</div>${isW?fld('sill','Sill height from floor (mm)',o.sill):''}<label>Wall<select data-f="wall">${WN.map((w,i)=>`<option value="${i}" ${o.wall==i?'selected':''}>${w}</option>`).join('')}</select></label><label>Position from left end of wall, seen from outside (mm)<input type="number" data-f="pos" value="${Math.round(o.pos)}" step="50"><input type="range" data-f="pos" min="${o.w/2+150}" max="${Math.max(o.w/2+151,n-o.w/2-150)}" step="10" value="${o.pos}"></label><div class="warn">${k?'Overlaps another opening. Move it to a free spot.':''}</div>`}
+$('#side').innerHTML=`<h3>Product</h3><div class="seg">${['frame','panel'].map(t=>`<button class="${c.type==t?'on':''}" data-t="${t}">${PR[t].n}</button>`).join('')}</div><h3>Size of pod (mm)</h3><div class="g3">${fld('L','Length',c.L)}${fld('W','Width',c.W)}${fld('H','Height',c.H)}</div>
+<div class="tabs" style="margin-top:14px"><button class="${isW?'on':''}" data-tab="win">Windows (${c.win.length})</button><button class="${isW?'':'on'}" data-tab="door">Doors (${c.door.length})</button></div>
+<div class="sb">${l.map((x,i)=>`<button class="${i==sub?'on':''}" data-sub="${i}">${isW?'Window':'Door'} ${i+1}</button><button class="x" data-rm="${i}" aria-label="Remove ${isW?'window':'door'} ${i+1}">✕</button>`).join('')}<button data-add="1">+ Add ${isW?'window':'door'}</button></div>${f||'<p style="color:var(--mu)">None added. Use “Add”.</p>'}`;
+$('#cnt').textContent=designs.length?designs.length+' pod'+(designs.length>1?'s':'')+' saved':''}
+function onIn(e){const t=e.target,f=t.dataset.f;if(!f||(e.type=='input'&&t.type=='number'))return;const v=+t.value;if('LWH'.includes(f)&&f.length==1)cur[f]=v;else cur[tab][sub][f]=v;
+if(e.type=='input'){document.querySelectorAll('#side [data-f=pos]').forEach(x=>x.value=Math.round(v));cl2();show(cur);return}fix();side();show(cur)}
+function cl2(){const o=cur[tab][sub];if(o)o.pos=+o.pos}
+$('#side').addEventListener('input',onIn);$('#side').addEventListener('change',onIn);
+/* ---------- save / order ---------- */
+const sig=d=>JSON.stringify({...d,img:0,id:0});
+function save(){fix();if(designs.length&&sig(designs[designs.length-1])==sig(cur))return;show(cur);rd.render(sc,cam);const d=JSON.parse(JSON.stringify(cur));d.id='POD-'+(designs.length+1);try{d.img=rd.domElement.toDataURL('image/jpeg',.7)}catch(e){}designs.push(d);$('#cnt').textContent=designs.length+' pod'+(designs.length>1?'s':'')+' saved'}
+$('#more').onclick=()=>{save();cur=D(cur.type);sub=0;tab='win';vm='fin';vwb();$('#sw').classList.remove('on');show(cur);side();toast('Pod '+designs.length+' saved. Design the next one.')};
+$('#sub').onclick=()=>{save();go('info')};
+const spec=d=>[`<b>${d.id} · ${PR[d.type].n}</b>`,`Size ${d.L} × ${d.W} × ${d.H} mm`+(d.paint?` · Paint ${(PAINT.find(p=>p[1]==d.paint)||[''])[0]}`:''),...d.win.map((o,i)=>`Window ${i+1}: ${o.w} × ${o.h} mm, sill ${o.sill}, ${WN[o.wall]}, ${Math.round(o.pos)} mm from left`),...d.door.map((o,i)=>`Door ${i+1}: ${o.w} × ${o.h} mm, ${WN[o.wall]}, ${Math.round(o.pos)} mm from left`)].map((x,i)=>i?`<p>${x}</p>`:x).join('');
+let cust2;$('#fm').addEventListener('submit',e=>{e.preventDefault();cust2=Object.fromEntries(new FormData(e.target));const x=s=>String(s).replace(/[<&]/g,'');
+$('#sm').innerHTML=`<h2>Review your order request</h2><p><b>${x(cust2.org)}</b> · ${x(cust2.name)}, ${x(cust2.role)}<br>${x(cust2.mob)} · ${x(cust2.email)}<br>${x(cust2.addr)}</p>${designs.map(d=>`<div class="ds">${d.img?`<img src="${d.img}" alt="${d.id}">`:''}<div>${spec(d)}</div></div>`).join('')}<div style="display:flex;gap:10px;justify-content:space-between;margin-top:14px"><button class="btn" data-go="info">← Edit details</button><button class="btn p" id="ok">Confirm order request</button></div>`;go('sum');$('#ok').onclick=confirmO});
+function confirmO(){const ref='EPS-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),o={ref,status:'submitted',created:new Date().toISOString(),customer:cust2,pods:designs.map(({img,...d})=>d)};
+try{const a=JSON.parse(localStorage.getItem('epsOrders')||'[]');a.push(o);localStorage.setItem('epsOrders',JSON.stringify(a))}catch(e){}
+$('#sm').innerHTML=`<h2>Request received</h2><p>Reference <b>${ref}</b>. Your ${designs.length} pod design${designs.length>1?'s are':' is'} saved. Our team will review and contact you on ${String(cust2.email).replace(/[<&]/g,'')}.</p>${designs.map(d=>`<div class="ds">${d.img?`<img src="${d.img}" alt="">`:''}<div>${spec(d)}</div></div>`).join('')}<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="dl">Download request (JSON)</button><button class="btn p" id="nw">Design another pod</button></div>`;
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download=ref+'.json';a.click()};$('#nw').onclick=()=>{designs=[];cur=D();$('#cnt').textContent='';$('#fm').reset();go('home')}}
+requestAnimationFrame(()=>{tcur='frame';mc=D();R=build(mc);sc.add(R);setBg(0);loop(0)});
+</script></body></html>
