@@ -5,6 +5,17 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.12.0] - 2026-10: Part H: plumbing layout
+
+_Release notes only, source not kept._
+
+- Plumbing tab: toilet, bathroom, wash basin and urinal sets placed against a wall and snapped to corners
+- Water supply and drain pipes routed automatically in the raised floor, with sizes, falls and fittings
+- Plumbing quantities in the BOM and Excel
+- Plumbing sheets P-501 to P-506
+
+Details: [docs/releases/v1.12.0.md](docs/releases/v1.12.0.md)
+
 ## [1.11.0] - 2026-10: Electrical: move switch, live distances, alignment, remove
 
 _Release notes only, source not kept._
@@ -149,6 +160,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.12.0]: https://github.com/ganies27/modulus-studio/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/ganies27/modulus-studio/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/ganies27/modulus-studio/compare/v1.9.1...v1.10.0
 [1.9.1]: https://github.com/ganies27/modulus-studio/compare/v1.9.0...v1.9.1
