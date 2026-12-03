@@ -5,6 +5,16 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [2.1.0] - 2026-11-03: Non-framed POD
+
+_Release notes only, source not kept._
+
+- Engineering design can now be a **Framed POD** or a **Non-framed POD** (load-bearing EPS panel walls on a plinth)
+- Structure tab inputs for size, plinth and starter bars; roof spans the width
+- BOM, schedule and drawings follow the non-framed build (starter bars, corner pieces, D-301 starter bar details)
+
+Details: [docs/releases/v2.1.0.md](docs/releases/v2.1.0.md)
+
 ## [2.0.0] - 2026-10-31: Version 2: UFL, clearer MEP views, inside view, walkthrough
 
 _Release notes only, source not kept._
@@ -202,6 +212,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[2.1.0]: https://github.com/ganies27/modulus-studio/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ganies27/modulus-studio/compare/v1.14.0...v2.0.0
 [1.14.0]: https://github.com/ganies27/modulus-studio/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/ganies27/modulus-studio/compare/v1.12.1...v1.13.0
