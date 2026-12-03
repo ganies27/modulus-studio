@@ -5,6 +5,17 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.4.0] - 2026-10: Part B: quotation request, PDF and emails
+
+_Release notes only, source not kept._
+
+- Quotation request form in four sections: contact, project, configured PODs with quantities, confirmation
+- A4 landscape quotation request PDF: summary page plus one drawing sheet per POD
+- Thank-you email to the client with the PDF, and a notification email to Modulus engineers
+- Client can download the PDF; the sending method is a hook to fill in later
+
+Details: [docs/releases/v1.4.0.md](docs/releases/v1.4.0.md)
+
 ## [1.3.0] - 2026-10: Part A update 3: accurate 3D model
 
 _Release notes only, source not kept._
@@ -48,6 +59,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.4.0]: https://github.com/ganies27/modulus-studio/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ganies27/modulus-studio/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ganies27/modulus-studio/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ganies27/modulus-studio/compare/v1.0.0...v1.1.0
