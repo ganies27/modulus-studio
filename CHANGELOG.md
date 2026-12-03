@@ -5,6 +5,17 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.2.0] - 2026-10: Part A update 2: one page, full-screen designer, natural backgrounds
+
+_Release notes only, source not kept._
+
+- Hero animation and use cases read as one continuous page
+- All use-case animations visible together (more than 10)
+- *Design the pod* opens a separate full-screen designer with a large 3D view
+- Backgrounds rebuilt as natural 3D scenes so the pod sits on the ground
+
+Details: [docs/releases/v1.2.0.md](docs/releases/v1.2.0.md)
+
 ## [1.1.0] - 2026-10: Part A update 1: Modulus Housing look and one-page site
 
 _Release notes only, source not kept._
@@ -25,5 +36,6 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.2.0]: https://github.com/ganies27/modulus-studio/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ganies27/modulus-studio/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ganies27/modulus-studio/releases/tag/v1.0.0
