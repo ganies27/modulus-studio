@@ -5,6 +5,14 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.5.1] - 2026-10: Staff sign-in fix
+
+_Release notes only, source not kept._
+
+- Signing in with a correct ID and password did not open the staff portal for admins or engineers. Fixed.
+
+Details: [docs/releases/v1.5.1.md](docs/releases/v1.5.1.md)
+
 ## [1.5.0] - 2026-10: Part C: staff portal for admins and engineers
 
 _Release notes only, source not kept._
@@ -70,6 +78,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.5.1]: https://github.com/ganies27/modulus-studio/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ganies27/modulus-studio/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ganies27/modulus-studio/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ganies27/modulus-studio/compare/v1.2.0...v1.3.0
