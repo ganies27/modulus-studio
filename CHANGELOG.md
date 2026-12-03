@@ -5,6 +5,14 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [2.2.0] - 2026-11-16: CAD and BIM export: DXF for AutoCAD, IFC for Revit
+
+- DXF drawings for AutoCAD: A-101, S-202, S-101, S-203, S-304, E-101, P-101 (1:1 mm, layers, blocks with attributes, real dimensions)
+- IFC model for Revit: IFC2x3 (open in Revit) or IFC4 (link), every element with marks and properties
+- Exports downloaded as zip files with a README; works for framed and non-framed PODs
+
+Details: [docs/releases/v2.2.0.md](docs/releases/v2.2.0.md)
+
 ## [2.1.0] - 2026-11-03: Non-framed POD
 
 _Release notes only, source not kept._
@@ -212,6 +220,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[2.2.0]: https://github.com/ganies27/modulus-studio/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/ganies27/modulus-studio/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ganies27/modulus-studio/compare/v1.14.0...v2.0.0
 [1.14.0]: https://github.com/ganies27/modulus-studio/compare/v1.13.0...v1.14.0
