@@ -5,6 +5,16 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.14.0] - 2026-10-31: Renamed Modulus Studio; structural fabrication drawings
+
+_Release notes only, source not kept._
+
+- System renamed **Modulus Studio**
+- Separate structural fabrication PDF from the IFC frame: sheets SF-001 to SF-108
+- Part marks, member and plate drawings, BOM, cutting list from 6 m bars, weld and paint notes, model check
+
+Details: [docs/releases/v1.14.0.md](docs/releases/v1.14.0.md)
+
 ## [1.13.0] - 2026-10: Openings tab works like the client designer
 
 _Release notes only, source not kept._
@@ -180,6 +190,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.14.0]: https://github.com/ganies27/modulus-studio/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/ganies27/modulus-studio/compare/v1.12.1...v1.13.0
 [1.12.1]: https://github.com/ganies27/modulus-studio/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/ganies27/modulus-studio/compare/v1.11.0...v1.12.0
