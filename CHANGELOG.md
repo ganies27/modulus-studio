@@ -5,6 +5,18 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [2.0.0] - 2026-10-31: Version 2: UFL, clearer MEP views, inside view, walkthrough
+
+_Release notes only, source not kept._
+
+- FFL label changed to UFL (unfinished floor level)
+- Electrical and plumbing 3D layouts show the structure faded so fixtures, conduit and pipes stand out; one large plumbing view
+- Toilet and bathroom partitions on 8 stands per unit
+- Conduit size preferences (20, then 25, then 32 mm) used only where the fill needs it
+- Inside view (double-click in plan to stand there) and a ~30 s animated walkthrough
+
+Details: [docs/releases/v2.0.0.md](docs/releases/v2.0.0.md)
+
 ## [1.14.0] - 2026-10-31: Renamed Modulus Studio; structural fabrication drawings
 
 _Release notes only, source not kept._
@@ -190,6 +202,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[2.0.0]: https://github.com/ganies27/modulus-studio/compare/v1.14.0...v2.0.0
 [1.14.0]: https://github.com/ganies27/modulus-studio/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/ganies27/modulus-studio/compare/v1.12.1...v1.13.0
 [1.12.1]: https://github.com/ganies27/modulus-studio/compare/v1.12.0...v1.12.1
