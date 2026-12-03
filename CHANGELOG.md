@@ -5,6 +5,15 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.7.0] - 2026-10-27: Part E: BOM extraction to Excel
+
+_Release notes only, source not kept._
+
+- BOM tab with quantities from the engineering model
+- Excel export that fills the company BOM template (BOM and Standards sheets) with formulas and print settings
+
+Details: [docs/releases/v1.7.0.md](docs/releases/v1.7.0.md)
+
 ## [1.6.0] - 2026-10: Part D: engineering design from the IFC frame
 
 _Release notes only, source not kept._
@@ -89,6 +98,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.7.0]: https://github.com/ganies27/modulus-studio/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/ganies27/modulus-studio/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/ganies27/modulus-studio/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ganies27/modulus-studio/compare/v1.4.0...v1.5.0
