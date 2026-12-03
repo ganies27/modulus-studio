@@ -5,6 +5,17 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.6.0] - 2026-10: Part D: engineering design from the IFC frame
+
+_Release notes only, source not kept._
+
+- Engineering designer opened from the staff portal
+- Reads the steel frame from an IFC model (or uses a default frame): columns, beams, hooks, base plates
+- Lays out EPS wall, roof and floor panels around the real frame, with rods and meshes
+- Openings checked against columns, panel schedule with marks (WP, RP, FP) and warnings
+
+Details: [docs/releases/v1.6.0.md](docs/releases/v1.6.0.md)
+
 ## [1.5.1] - 2026-10: Staff sign-in fix
 
 _Release notes only, source not kept._
@@ -78,6 +89,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.6.0]: https://github.com/ganies27/modulus-studio/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/ganies27/modulus-studio/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ganies27/modulus-studio/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ganies27/modulus-studio/compare/v1.3.0...v1.4.0
