@@ -5,6 +5,18 @@ All releases of Modulus Studio (called EPS Pod Studio until v1.14.0), newest fir
 Only v1.0.0 and v2.2.0 have their source code in this repository. The other builds were overwritten when the next version was made, so their entries link to release notes only.
 
 
+## [1.3.0] - 2026-10: Part A update 3: accurate 3D model
+
+_Release notes only, source not kept._
+
+- 8 columns only, 8 lifting hooks (one per column, plate with hole)
+- Grooved roof and floor panels with TMT bars bent to the beams
+- I-mesh and L-mesh shown as GI mesh with 8 mm TMT bars on both faces
+- White glazed door 150 mm above base; no steel section or panel thickness shown
+- New default pod 6500 x 3000 x 2850 mm
+
+Details: [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md)
+
 ## [1.2.0] - 2026-10: Part A update 2: one page, full-screen designer, natural backgrounds
 
 _Release notes only, source not kept._
@@ -36,6 +48,7 @@ Details: [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md)
 
 Details: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md)
 
+[1.3.0]: https://github.com/ganies27/modulus-studio/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ganies27/modulus-studio/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ganies27/modulus-studio/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ganies27/modulus-studio/releases/tag/v1.0.0
